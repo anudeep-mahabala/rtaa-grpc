@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package sentiment;
+
+service SentimentService {
+  rpc Classify (CommentRequest) returns (SentimentResponse);
+}
+
+message CommentRequest {
+  string text = 1;
+}
+
+message SentimentResponse {
+  string label = 1;        // "positive" / "negative" / "neutral"
+  float confidence = 2;    // 0.0 to 1.0
+}
